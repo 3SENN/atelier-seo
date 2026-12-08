@@ -1,0 +1,29 @@
+{
+  "name": "atelier-seo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SEO for Atelier: keyword research, rank tracking, site audits, backlinks, local SEO, Search Console and Analytics, and AI visibility, on your own DataForSEO account. Adapted from OpenSEO.",
+  "license": "MPL-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "words": "node scripts/words.mjs",
+    "docs": "node scripts/docs.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "check": "npm run validate && node scripts/docs.mjs --check && npm run typecheck && npm test",
+    "atelier": "node scripts/sync.mjs",
+    "package": "node scripts/package.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "esbuild": "^0.28.2",
+    "linkedom": "^0.18.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
