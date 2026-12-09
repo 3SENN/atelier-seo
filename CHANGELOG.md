@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- SEO installs from the community index, like every pack; Atelier no longer carries a copy.
+
 ## 1.0.0
 
 The first version: OpenSEO's features as an Atelier pack, with its own repository.

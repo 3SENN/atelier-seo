@@ -7,8 +7,8 @@ and everything it finds is kept on your computer.
 
 SEO is adapted from [OpenSEO](https://github.com/every-app/open-seo), the open-source SEO platform by Every App:
 its features, rules, DataForSEO usage and agent skills, re-written for Atelier. It does what OpenSEO does, and
-[docs/parity.md](docs/parity.md) maps each feature to where it is here and lists what works differently. Atelier ships
-it as a featured pack: one click adds it, and nothing of it loads until you do.
+[docs/parity.md](docs/parity.md) maps each feature to where it is here and lists what works differently. It installs
+from Atelier's community index, like every pack, and nothing of it is added until you agree.
 
 Atelier is early, and built in the open with the people who use it: say hi on
 [Discord](https://discord.gg/sKUTVCYAZY) or in [Atelier's Discussions](https://github.com/3SENN/atelier/discussions).
@@ -33,12 +33,15 @@ written. The app, the services and your companion all read it, so nobody asks tw
 
 ## Get it
 
-1. In Atelier, open **Packs › Browse**. **SEO** is under **Featured**.
-2. Choose **Add**. Before anything is added, the review lists what the pack may do (see
-   [What it asks for](#what-it-asks-for)); nothing runs until you agree.
-3. Open **SEO** from the sidebar, the Packs page or the command bar, and add your website.
+1. In Atelier, open **Packs › Browse › Featured**, choose **SEO**, then **Add**. The pack comes from the
+   [community index](https://github.com/3SENN/atelier-packs), and before anything is added, the review lists what it
+   may do (see [What it asks for](#what-it-asks-for)); nothing runs until you agree.
+2. Open **SEO** from the sidebar, the Packs page or the command bar, and add your website.
 
-To try a version before Atelier ships it, `npm run package` makes a signed `.atelierapp` file (see [Develop](#develop)).
+Or open [atelierbrowser.eu/add/?pack=seo](https://atelierbrowser.eu/add/?pack=seo): in Atelier, it opens the review
+directly.
+
+To try a version before it is in the index, `npm run package` makes a signed `.atelierapp` file (see [Develop](#develop)).
 
 ## Set up
 
@@ -108,8 +111,8 @@ press send. [docs/services.md](docs/services.md) lists every service method and 
 
 ## Develop
 
-You need [Node.js](https://nodejs.org) 22 or newer. Most scripts also use an Atelier checkout: the
-[atelier](https://github.com/3SENN/atelier) repository next to this one, or `ATELIER_DIR`.
+You need [Node.js](https://nodejs.org) 22 or newer. `npm run validate` and `npm run package` also use an Atelier
+checkout: the [atelier](https://github.com/3SENN/atelier) repository next to this one, or `ATELIER_DIR`.
 
 ```bash
 npm install
@@ -117,7 +120,6 @@ npm run check      # validate + docs up to date + typecheck + tests
 npm run validate   # the pack against Atelier's own validatePack and this repository's checks
 npm run words      # English text without Dutch (CI runs it with --strict)
 npm run docs       # rewrite docs/services.md from the pack's services and skills
-npm run atelier    # copy pack/ and the tests into the Atelier checkout (-- --check, -- --from)
 npm run package -- --key <key.pem>   # dist/seo-<version>.atelierapp, signed (make a key once: -- --new-key <key.pem>)
 ```
 
@@ -137,13 +139,12 @@ pack/
   licenses/              OpenSEO's licence
 test/                    unit tests per area, and the pack as a whole (pack.test.ts)
 docs/                    how it's built, parity with OpenSEO, the services reference
-scripts/                 validate, words, docs, sync with Atelier, package
+scripts/                 validate, words, docs, package
 ```
 
-**Try a change in Atelier.** `npm run atelier` copies the pack into the Atelier checkout
-(`src/firstParty/featured/seo`); run Atelier from source there and add SEO from Featured. Or, in an installed
-Atelier, remove SEO and use **Packs › Add › Load a folder…** on `pack/`: Atelier runs it straight from the folder and
-picks up your changes. [docs/architecture.md](docs/architecture.md) explains how the pieces fit.
+**Try a change in Atelier.** Remove SEO, then use **Packs › Add › Load a folder…** on `pack/`: Atelier runs it
+straight from the folder and picks up your changes. [docs/architecture.md](docs/architecture.md) explains how the
+pieces fit.
 
 **Rules the pack lives by** (`npm run check` holds it to them):
 
@@ -155,10 +156,17 @@ picks up your changes. [docs/architecture.md](docs/architecture.md) explains how
   unless DataForSEO said it didn't charge (`app/core/dfs.js`).
 - **Nothing widens silently.** A new permission shows on the review card, and people approve it again on update.
 
-**Atelier ships this pack.** This repository is where it's made; Atelier keeps a copy in
-`src/firstParty/featured/seo` and runs the tests here as `tests/featuredSeo<Area>.test.ts`. Change the pack here,
-run `npm run atelier`, and open a pull request in Atelier with the copy. If a change was made in Atelier first,
-`npm run atelier -- --from` brings it back.
+## Publish
+
+This repository is where the pack is made; people get it from Atelier's community index,
+[atelier-packs](https://github.com/3SENN/atelier-packs). A new version means:
+
+1. Raise `version` in `pack/atelier-pack.json`, note the change in [CHANGELOG.md](CHANGELOG.md), and run
+   `npm run check`.
+2. `npm run package -- --key <key>`, with Atelier's packs key. The index pins that key for `seo`, and Atelier refuses
+   an update signed by any other. This makes `dist/seo-<version>.atelierapp`.
+3. Put the file in atelier-packs' `packs/` in place of the old version, and follow the steps in its README: unpack
+   it, rebuild the index, check it and open a pull request.
 
 ## Licence
 

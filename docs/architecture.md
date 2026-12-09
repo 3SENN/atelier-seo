@@ -105,6 +105,4 @@ keychain, adds them to requests to those hosts, refreshes them, and never hands 
 
 `test/<area>.test.ts` tests each area's logic in Node, without a browser: the rules ported from OpenSEO, parsing of
 DataForSEO's answers, prices, schedules, the crawler's HTML reading (with linkedom). `test/pack.test.ts` checks the
-pack as a whole. Atelier runs the area tests too, as `tests/featuredSeo<Area>.test.ts`, and checks the pack in the
-real app in its smoke test: adding it from Featured after its review, every page rendering without errors, the
-services, the job, and the website permission flow.
+pack as a whole.

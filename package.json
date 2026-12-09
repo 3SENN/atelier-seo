@@ -16,7 +16,6 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "npm run validate && node scripts/docs.mjs --check && npm run typecheck && npm test",
-    "atelier": "node scripts/sync.mjs",
     "package": "node scripts/package.mjs"
   },
   "devDependencies": {
