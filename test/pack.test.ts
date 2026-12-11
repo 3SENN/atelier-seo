@@ -1,6 +1,5 @@
 // The pack as a whole: what Atelier checks when someone adds it, and the pack's own consistency.
-// The other test files test each area's logic; they're copied into Atelier (npm run atelier), this one isn't:
-// Atelier checks its copy with its own tests/featuredSeo.test.ts.
+// The other test files test each area's logic.
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 // @ts-expect-error: a plain JavaScript script without types

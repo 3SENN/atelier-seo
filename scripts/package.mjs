@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Makes the signed file people can install by hand: dist/seo-<version>.atelierapp (Atelier's docs/packs.md › Sharing).
-// Most people never need it, since Atelier ships the pack and adds it with one click; it is for trying a version
-// before Atelier ships it, and for release assets.
+// Makes the signed file that goes into Atelier's community index (3SENN/atelier-packs): dist/seo-<version>.atelierapp
+// (Atelier's docs/packs.md › Sharing). It is also how to try a version in Atelier before it is in the index.
 //
 // Signing is Atelier's own script (atelier/scripts/packs/pack.mjs): the same hash and Ed25519 signature Atelier checks,
 // with trust on first use. Keep the key private and out of every repository.
@@ -43,7 +42,7 @@ if (!check.ok) {
   process.exit(1)
 }
 
-// Atelier fills in its own name where a featured pack says {brand}; a file installed by hand names it outright.
+// The manifest names its author {brand}; the signed file names Atelier outright.
 const stage = join(ROOT, '.build', 'seo')
 rmSync(stage, { recursive: true, force: true })
 mkdirSync(dirname(stage), { recursive: true })

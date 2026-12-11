@@ -1,9 +1,9 @@
-// Where this repository meets Atelier. The pack ships in Atelier as a featured pack (src/firstParty/featured/seo), and
-// the tooling here uses an Atelier checkout for three things: its own pack validator (npm run validate), its signing
-// script (npm run package), and the featured folder this pack is copied into (npm run atelier).
+// Where this repository meets Atelier. People install the pack from Atelier's community index (3SENN/atelier-packs),
+// and the tooling here uses an Atelier checkout for two things: its own pack validator (npm run validate) and its
+// signing script (npm run package).
 //
 // The checkout is ../atelier next to this repository, or ATELIER_DIR. Without one, validate falls back to this
-// repository's own checks, and the other two stop with a message.
+// repository's own checks, and package stops with a message.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
@@ -12,8 +12,6 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 export const ROOT = fileURLToPath(new URL('..', import.meta.url))
 /** The pack, exactly as Atelier loads it. */
 export const PACK = join(ROOT, 'pack')
-/** Where Atelier keeps it, inside a checkout. */
-export const FEATURED = join('src', 'firstParty', 'featured', 'seo')
 
 /** The Atelier checkout, or null. */
 export function atelierDir() {
